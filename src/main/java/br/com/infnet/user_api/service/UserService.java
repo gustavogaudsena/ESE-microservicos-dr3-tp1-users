@@ -6,6 +6,7 @@ import br.com.infnet.user_api.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
 import java.util.NoSuchElementException;
@@ -15,6 +16,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class UserService {
     private final UserRepository repository;
+    private final RestTemplate restTemplate;
 
 
     public User getUserById(UUID userId) {
@@ -24,9 +26,9 @@ public class UserService {
     public Account getAccountByUserId(UUID userId) {
         User user = repository.findById(userId).orElseThrow(() -> new NoSuchElementException("User not found: " + userId));
 
-        // Obtém a conta no serviço de banco.
+        String url = "http://localhost:8081/" + user.getId();
 
-        return new Account();
+        return restTemplate.getForObject(url, Account.class);
     }
 
     @Transactional()

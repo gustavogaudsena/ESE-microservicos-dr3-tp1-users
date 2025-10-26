@@ -34,7 +34,7 @@ public class UserController {
         User user = new User();
         user.setEmail(dto.email());
         user.setName(dto.email());
-        user.setPhone(dto.phone());
+        if (dto.phone() != null) user.setPhone(dto.phone());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.save(user));
     }
